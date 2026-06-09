@@ -1,0 +1,27 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="middle-align" style="margin-bottom: 2rem;">
+    <h2>My Pre-Orders</h2>
+    <p>Track your cafeteria orders below.</p>
+</div>
+
+<div class="order-list middle-align">
+    {% for order in orders %}
+    <div class="menu-card" style="margin-bottom: 1rem; text-align: left;">
+        <h3>Order #{{ order.id }}</h3>
+        <p><strong>Status:</strong> <span style="color: var(--accent-color);">{{ order.status }}</span></p>
+        <p><strong>Total:</strong> ৳{{ order.total_price }}</p>
+        <p><strong>Items:</strong></p>
+        <ul>
+            {% for item in order.items.all %}
+                <li>{{ item.quantity }}x {{ item.menu_item.name }}</li>
+            {% endfor %}
+        </ul>
+        <small>Placed on: {{ order.created_at|date:"M d, Y H:i" }}</small>
+    </div>
+    {% empty %}
+    <p>You haven't placed any orders yet. <a href="{% url 'menu' %}">Browse the menu.</a></p>
+    {% endfor %}
+</div>
+{% endblock %}

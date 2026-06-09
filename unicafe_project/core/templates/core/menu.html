@@ -1,0 +1,20 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="hero-section middle-align">
+    <h2 class="hero-title">Delicious Local Food, <span class="highlight">Zero Wait Time</span></h2>
+    <p class="hero-subtitle">Select your favorite dishes, set a pickup time, and skip the cafeteria line completely.</p>
+</div>
+
+<div class="menu-grid middle-align">
+    {% for item in items %}
+    <div class="menu-card middle-align">
+        <div class="card-badge">Best Seller</div>
+        <h3 class="food-name">{{ item.name }}</h3>
+        <p class="description">{{ item.description }}</p>
+        <p class="price">৳{{ item.price }}</p>
+        <button class="add-btn" data-id="{{ item.id }}">Add to Cart</button>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

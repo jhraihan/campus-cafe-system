@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="auth-container middle-align" style="max-width: 400px; margin-top: 5rem;">
+    <h2>Login to UNICAFE</h2>
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="add-btn" style="width: 100%; margin-top: 1rem;">Login</button>
+    </form>
+</div>
+{% endblock %}

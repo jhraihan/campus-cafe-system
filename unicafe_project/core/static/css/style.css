@@ -1,0 +1,204 @@
+:root {
+    --primary-color: #FF4757;
+    /* Vibrant Red */
+    --secondary-color: #FFA502;
+    /* Warm Orange/Yellow */
+    --bg-color: #F1F2F6;
+    /* Soft Off-white */
+    --card-bg: #FFFFFF;
+    --text-dark: #2F3542;
+    --text-light: #747D8C;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+}
+
+/* Strict Central Alignment Utility */
+.middle-align {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Navbar */
+.navbar {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-content {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.nav-content h1 {
+    color: white;
+    margin: 0;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a,
+.link-btn {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: opacity 0.3s;
+}
+
+.nav-links a:hover,
+.link-btn:hover {
+    opacity: 0.8;
+}
+
+.link-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Hero Section */
+.hero-section {
+    background: white;
+    width: 100%;
+    padding: 4rem 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.hero-title {
+    font-size: 3rem;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+
+.highlight {
+    color: var(--primary-color);
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    max-width: 600px;
+}
+
+/* Grid & Cards */
+.menu-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    padding: 0 2rem 4rem 2rem;
+    flex-direction: row;
+    /* Overrides column for the grid */
+}
+
+.menu-card {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    width: 280px;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 5px solid var(--secondary-color);
+}
+
+.menu-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-badge {
+    position: absolute;
+    top: -15px;
+    background: var(--primary-color);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(255, 71, 87, 0.3);
+}
+
+.food-name {
+    font-size: 1.5rem;
+    margin: 1rem 0;
+    color: var(--text-dark);
+}
+
+.price {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    font-weight: 800;
+    margin: 1rem 0;
+}
+
+/* Buttons */
+.add-btn {
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 80%;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.add-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+}
+
+/* Floating Cart (Modified to match new style) */
+.floating-cart {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 1.5rem;
+    box-shadow: 0 -10px 20px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+}
+
+.floating-cart input[type="time"] {
+    padding: 10px;
+    border: 2px solid var(--secondary-color);
+    border-radius: 8px;
+    font-size: 1.1rem;
+    outline: none;
+}
+
+.floating-cart label {
+    color: var(--text-dark);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
